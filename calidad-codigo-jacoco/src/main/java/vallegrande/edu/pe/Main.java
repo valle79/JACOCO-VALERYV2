@@ -1,17 +1,31 @@
 package vallegrande.edu.pe;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+import vallegrande.edu.pe.service.PedidoService;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+/**
+ * Clase principal para demostrar el uso del sistema de pedidos.
+ */
+public class Main {
+    
+    public static void main(String[] args) {
+        PedidoService pedidoService = new PedidoService();
+        
+        System.out.println("=== Sistema de Gestión de Pedidos ===\n");
+        
+        // Ejemplo 1: Cliente VIP
+        double totalVIP = pedidoService.calcularTotal(100, 3, "VIP");
+        System.out.println("Cliente VIP - Total: $" + totalVIP);
+        
+        // Ejemplo 2: Cliente Regular
+        double totalRegular = pedidoService.calcularTotal(100, 2, "REGULAR");
+        System.out.println("Cliente Regular - Total: $" + totalRegular);
+        
+        // Ejemplo 3: Cliente Nuevo
+        double totalNuevo = pedidoService.calcularTotal(50, 5, "NUEVO");
+        System.out.println("Cliente Nuevo - Total: $" + totalNuevo);
+        
+        // Ejemplo 4: Con descuento adicional
+        double totalConDescuentoAdicional = pedidoService.calcularTotal(100, 7, "VIP");
+        System.out.println("Cliente VIP (descuento adicional) - Total: $" + totalConDescuentoAdicional);
     }
 }
